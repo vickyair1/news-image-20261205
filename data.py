@@ -5,14 +5,14 @@
 MASTHEAD_LEFT = "THE WORLD IN ONE DAY"
 MASTHEAD_RIGHT = "35 SOURCED STORIES \u00b7 13 DRAWN \u00b7 6 CONTINENTS \u00b7 ALL TIMES UTC"
 TITLE = "Saturday 5 December 2026"
-DECK = ("Gambia votes \u00b7 Riyadh missile downed \u00b7 F-16 down, pilot saved \u00b7 "
-        "Fort Hood firing squad set \u00b7 Ukraine all-day cuts")
+DECK = ("Gambia count under way \u00b7 Riyadh missile downed \u00b7 F-16 down, pilot saved \u00b7 "
+        "Fort Hood killer executed \u00b7 Ukraine all-day cuts")
 
 # Six numbers, each tied to a drawn story by its superscript.
 NUMBERS = [
-    ("1.15M", "1", "Gambia voters today"),
+    ("1.15M", "1", "Gambia voters cast ballots"),
     ("3RD NIGHT", "2", "Riyadh targeted again"),
-    ("65 YRS", "3", "since last US military execution"),
+    ("65 YRS", "3", "first US execution since 1961"),
     ("$43,931", "7", "Bitcoin at 02:10 UTC"),
     ("3\u20134", "8", "hostages held at Reko Diq"),
     ("6,750", "6", "Doha Forum delegates"),
@@ -24,42 +24,42 @@ TIMELINE = [
     ("02:10", "Bitcoin $43,931"),
     ("08:00", "Gambia polls open"),
     ("17:00", "Gambia polls close"),
-    ("19:00", "Fort Hood execution set"),
+    ("19:17", "Hasan pronounced dead"),
 ]
 
 # UPDATE POINTS for the parent's Sunday-morning flip (before submit).
 # Flip "done" to True and replace the line/badge with the confirmed outcome;
 # never flip on a single unconfirmed report.
 OUTCOME = {
-    "fort_hood": {  # 19:00 UTC Sat 5 Dec (02:00 WIB Sun 6 Dec)
-        "done": False,
+    "fort_hood": {  # 19:00 UTC Sat 5 Dec (02:00 WIB Sun 6 Dec) — EXECUTED, pronounced dead 1:17pm CT (AP + CNN, verified 6 Dec ~03:15 WIB)
+        "done": True,
         "badge_pending": "TODAY 19:00 UTC",
         "badge_done": "EXECUTED SAT",
         "line_pending": "Nidal Hasan faces a firing squad at 1pm CT today; the Supreme Court refused Friday to stop it.",
-        "line_done": "Nidal Hasan was executed by firing squad at 1pm CT Saturday; the Supreme Court had refused Friday to stop it.",
+        "line_done": "Executed by firing squad Saturday, pronounced dead 1:17pm CT; final stay refused.",
     },
-    "gambia": {  # polls close 17:00 GMT Sat; results expected Sunday
-        "done": False,
+    "gambia": {  # polls closed 17:00 GMT Sat; no winner confirmed at 20:11 UTC Sat — count under way, official result due Sunday (AP + Al Jazeera)
+        "done": True,
         "badge_pending": "1.15M VOTERS",
         "badge_done": "RESULT DUE SUN",
         "line_pending": "President Barrow seeks a third term; 1.15m voters, marble ballots, polls 08:00\u201317:00, seven candidates.",
-        "line_done": "President Barrow sought a third term; 1.15m voters cast marble ballots, polls closed 17:00, count under way.",
+        "line_done": "President Barrow sought a third term; 1.15m voters cast marble ballots, polls closed 17:00, count under way, result due Sunday.",
     },
-    "venezuela": {  # Coromoto pilgrimage, Guanare, Sat 5 Dec
-        "done": False,
+    "venezuela": {  # Coromoto pilgrimage HELD Sat 5 Dec: packed Guanare Mass, both leaders attended (AP + DWS live footage; EFE convoy attack en route). No verified turnout figure — qualitative "packed" only.
+        "done": True,
         "badge_pending": "PILGRIMAGE TODAY",
         "badge_done": "PILGRIMAGE HELD",
         "line_pending": "Gonzalez, home after 817 days exiled, joins Machado at Guanare's shrine; turnout is the test.",
-        "line_done": "Gonzalez, home after 817 days exiled, joined Machado at Guanare's shrine; turnout reported by parent flip.",
+        "line_done": "Gonzalez, home after 817 days exiled, joined Machado at a packed Guanare Mass; bishop urged free elections.",
     },
 }
 
 HEROES = [
     {
         "n": 1, "region": "GAMBIA \u00b7 AFRICA", "art": "gambia",
-        "badge": OUTCOME["gambia"]["badge_pending"],
-        "head": "Gambia votes on a third term",
-        "body": OUTCOME["gambia"]["line_pending"],
+        "badge": OUTCOME["gambia"]["badge_done"],
+        "head": "Gambia awaits third-term verdict",
+        "body": OUTCOME["gambia"]["line_done"],
         "why": "No term limits in the constitution \u2014 a third term tests them.",
         "src": "Reuters \u00b7 AP", "chip": "CONFIRMED",
     },
@@ -73,9 +73,9 @@ HEROES = [
     },
     {
         "n": 3, "region": "FORT HOOD \u00b7 UNITED STATES", "art": "forthood",
-        "badge": OUTCOME["fort_hood"]["badge_pending"],
-        "head": "Firing squad set for Fort Hood killer",
-        "body": OUTCOME["fort_hood"]["line_pending"],
+        "badge": OUTCOME["fort_hood"]["badge_done"],
+        "head": "Nidal Hasan executed by firing squad",
+        "body": OUTCOME["fort_hood"]["line_done"],
         "why": "First US military execution in 65 years.",
         "src": "CBS \u00b7 AP", "chip": "OFFICIAL",
     },
@@ -106,10 +106,10 @@ CARDS = [
      "head": "SpiceJet halts scheduled flights",
      "body": "Cash-strapped carrier suspends schedules 5\u201310 Dec amid soaring jet-fuel costs; charters run.",
      "src": "Reuters \u00b7 PTI", "chip": "CONFIRMED"},
-    {"n": 10, "region": "GUANARE \u00b7 VENEZUELA", "art": "coromoto", "badge": OUTCOME["venezuela"]["badge_pending"],
-     "head": "Gonzalez, Machado lead pilgrimage",
-     "body": OUTCOME["venezuela"]["line_pending"],
-     "src": "EFE \u00b7 Reuters", "chip": "TODAY"},
+    {"n": 10, "region": "GUANARE \u00b7 VENEZUELA", "art": "coromoto", "badge": OUTCOME["venezuela"]["badge_done"],
+     "head": "Packed Mass, chants at Coromoto",
+     "body": OUTCOME["venezuela"]["line_done"],
+     "src": "AP \u00b7 EFE", "chip": "CONFIRMED"},
     {"n": 11, "region": "SYDNEY \u00b7 OCEANIA", "art": "sydney", "badge": "HIGH DANGER",
      "head": "Sydney cools Sat; fire danger stays",
      "body": "Coastal mid-to-high 20s today; HIGH fire danger, no total fire ban Saturday. West stays hot.",
@@ -162,5 +162,5 @@ PINS = {
 DATE_CHECK = ("DATE CHECK \u2014 NOT 5 DEC, SO TAGGED: Kyiv Fri night \u00b7 Sarov Thu \u00b7 Beirut Thu \u00b7 "
               "Gaza storm since Wed \u00b7 Bolton, jobs, RBI all Friday results.")
 FOOTNOTE = ("All 35 stories occurred or were first reported on Saturday 5 December 2026 (any time zone) "
-            "unless tagged Fri/Thu. OFFICIAL = authority \u00b7 CONFIRMED = 2+ outlets \u00b7 REPORTED = one outlet \u00b7 "
-            "TODAY = scheduled 5 Dec. Scenes drawn, not photos.")
+            "unless tagged Fri/Thu. OFFICIAL = authority \u00b7 CONFIRMED = 2+ outlets \u00b7 REPORTED = one outlet. "
+            "Scenes drawn, not photos.")
