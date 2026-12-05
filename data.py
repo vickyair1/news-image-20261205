@@ -1,144 +1,166 @@
-# Saturday 5 December 2026 — story data for the front page.
-#
-# Saturday developments lead the page. Kyiv took ballistic
-# missiles on Friday evening: 2 dead, 11+ wounded (Reuters,
-# Sat 01:33 UTC), after 24 dead Wed and 5 Thu. The Army's
-# firing-squad execution of Nidal Hasan is set for today
-# 1pm CT at Fort Hood, the first US military execution since
-# 1961, the Supreme Court having refused Fri to stop it
-# (CBS/AP). Gonzalez and Machado attend today's Coromoto
-# pilgrimage in Guanare, his first days home after 817 days
-# exiled (EFE/AP/Reuters). Bitcoin printed $44,610 early
-# Sat UTC amid AI/quantum encryption fears (Reuters/Fool).
-# Papua: 64 dead in total, 1,900 reinforcements due in by
-# today (Polri). Sydney cools today, fire ban lifted
-# (BOM/NSW RFS). Chess rests: Sindarov 5.5-3.5 Gukesh.
-# Friday results sit in ALSO, fenced by DATE CHECK.
+# Editorial data for the Saturday 5 December 2026 front page (push v2).
+# Every claim names its outlet(s). Saturday outcomes still pending at build
+# time live in OUTCOME below so the parent can flip them before submitting.
 
+MASTHEAD_LEFT = "THE WORLD IN ONE DAY"
+MASTHEAD_RIGHT = "35 SOURCED STORIES \u00b7 13 DRAWN \u00b7 6 CONTINENTS \u00b7 ALL TIMES UTC"
+TITLE = "Saturday 5 December 2026"
+DECK = ("Gambia votes \u00b7 Riyadh missile downed \u00b7 F-16 down, pilot saved \u00b7 "
+        "Fort Hood firing squad set \u00b7 Ukraine all-day cuts")
 
-def hero(num, region, kicker, badge, chip, source, scene, headline, body, why):
-    return {"num": num, "region": region, "kicker": kicker, "badge": badge,
-            "chip": chip, "source": source, "scene": scene,
-            "headline": headline, "body": body, "why": why}
+# Six numbers, each tied to a drawn story by its superscript.
+NUMBERS = [
+    ("1.15M", "1", "Gambia voters today"),
+    ("3RD NIGHT", "2", "Riyadh targeted again"),
+    ("65 YRS", "3", "since last US military execution"),
+    ("$43,931", "7", "Bitcoin at 02:10 UTC"),
+    ("3\u20134", "8", "hostages held at Reko Diq"),
+    ("6,750", "6", "Doha Forum delegates"),
+]
 
+TIMELINE = [
+    ("00:29", "Riyadh missile downed"),
+    ("02:00", "Reko Diq rescue under way"),
+    ("02:10", "Bitcoin $43,931"),
+    ("08:00", "Gambia polls open"),
+    ("17:00", "Gambia polls close"),
+    ("19:00", "Fort Hood execution set"),
+]
 
-def card(num, region, scene, kicker, chip, source, label, headline, body):
-    return {"num": num, "region": region, "scene": scene, "kicker": kicker,
-            "chip": chip, "source": source, "label": label,
-            "headline": headline, "body": body}
-
-
-DECK = ("Kyiv hit again · Fort Hood execution today · Venezuela pilgrimage · "
-        "Bitcoin under $48k · Papua toll 64 · Sydney cools")
+# UPDATE POINTS for the parent's Sunday-morning flip (before submit).
+# Flip "done" to True and replace the line/badge with the confirmed outcome;
+# never flip on a single unconfirmed report.
+OUTCOME = {
+    "fort_hood": {  # 19:00 UTC Sat 5 Dec (02:00 WIB Sun 6 Dec)
+        "done": False,
+        "badge_pending": "TODAY 19:00 UTC",
+        "badge_done": "EXECUTED SAT",
+        "line_pending": "Nidal Hasan faces a firing squad at 1pm CT today; the Supreme Court refused Friday to stop it.",
+        "line_done": "Nidal Hasan was executed by firing squad at 1pm CT Saturday; the Supreme Court had refused Friday to stop it.",
+    },
+    "gambia": {  # polls close 17:00 GMT Sat; results expected Sunday
+        "done": False,
+        "badge_pending": "1.15M VOTERS",
+        "badge_done": "RESULT DUE SUN",
+        "line_pending": "President Barrow seeks a third term; 1.15m voters, marble ballots, polls 08:00\u201317:00, seven candidates.",
+        "line_done": "President Barrow sought a third term; 1.15m voters cast marble ballots, polls closed 17:00, count under way.",
+    },
+    "venezuela": {  # Coromoto pilgrimage, Guanare, Sat 5 Dec
+        "done": False,
+        "badge_pending": "PILGRIMAGE TODAY",
+        "badge_done": "PILGRIMAGE HELD",
+        "line_pending": "Gonzalez, home after 817 days exiled, joins Machado at Guanare's shrine; turnout is the test.",
+        "line_done": "Gonzalez, home after 817 days exiled, joined Machado at Guanare's shrine; turnout reported by parent flip.",
+    },
+}
 
 HEROES = [
-    hero(1, "Europe", "1 · EUROPE · KYIV — WAR", "2 DEAD · 11 HURT", "CONFIRMED",
-         "REUTERS · AP · AFP", "kyivnight",
-         "Kyiv struck again: ballistic missiles kill 2",
-         "Fri-evening attack wounded 11+; debris hit central Kyiv. Wed killed 24, Thu 5 — a fourth night.",
-         "Interceptors are running short."),
-    hero(2, "North America", "2 · N. AMERICA · FORT HOOD, TEXAS — JUSTICE", "TODAY 1PM CT", "CONFIRMED",
-         "CBS · AP · ARMY", "forthood",
-         "First US military execution since 1961 set today",
-         "Nidal Hasan faces a firing squad Sat 1pm CT; Supreme Court refused Fri to halt it. He killed 13 in 2009.",
-         "First firing squad since 1945."),
-    hero(3, "Latin America", "3 · LATIN AMERICA · GUANARE — POLITICS", "PILGRIMAGE TODAY", "CONFIRMED",
-         "EFE · AP · REUTERS", "pilgrim",
-         "Gonzalez, Machado lead Coromoto pilgrimage",
-         "Sat's shrine pilgrimage is Gonzalez's first test home after 817 days exiled; Machado urges turnout.",
-         "A show of strength for 2027."),
+    {
+        "n": 1, "region": "GAMBIA \u00b7 AFRICA", "art": "gambia",
+        "badge": OUTCOME["gambia"]["badge_pending"],
+        "head": "Gambia votes on a third term",
+        "body": OUTCOME["gambia"]["line_pending"],
+        "why": "No term limits in the constitution \u2014 a third term tests them.",
+        "src": "Reuters \u00b7 AP", "chip": "CONFIRMED",
+    },
+    {
+        "n": 2, "region": "RIYADH \u00b7 MIDDLE EAST", "art": "riyadh",
+        "badge": "3RD NIGHT",
+        "head": "Houthi missile downed over Riyadh",
+        "body": "Third night in a row Riyadh is targeted: the coalition says the ballistic missile was downed early Saturday.",
+        "why": "Iran war reaches the Saudi capital a third night.",
+        "src": "Reuters \u00b7 AFP", "chip": "CONFIRMED",
+    },
+    {
+        "n": 3, "region": "FORT HOOD \u00b7 UNITED STATES", "art": "forthood",
+        "badge": OUTCOME["fort_hood"]["badge_pending"],
+        "head": "Firing squad set for Fort Hood killer",
+        "body": OUTCOME["fort_hood"]["line_pending"],
+        "why": "First US military execution in 65 years.",
+        "src": "CBS \u00b7 AP", "chip": "OFFICIAL",
+    },
 ]
 
 CARDS = [
-    card(4, "World", "btcsat", "4 · WORLD · MARKETS — CRYPTO", "CONFIRMED", "REUTERS · FOOL",
-         "$44,610", "Bitcoin sinks under $48k on encryption fears",
-         "$44,610 early Sat UTC, -15.5%; NSA crypto warning spooked holders."),
-    card(5, "Oceania", "papuasat", "5 · OCEANIA · WAMENA, PAPUA — UNREST", "OFFICIAL", "POLRI · AP · REUTERS",
-         "64 DEAD", "Papua toll 64; 1,900 troops due in today",
-         "62 dead in Papua + 2 Kendari; 11,111 displaced. Reinforcements staged in by Sat."),
-    card(6, "Europe", "chessrest", "6 · EUROPE · GENEVA — SPORT", "CONFIRMED", "TWIC · FIDE",
-         "5.5-3.5", "Chess rests Sat: Sindarov leads 5.5-3.5",
-         "Rest day today; Game 10 Sunday. Champion Gukesh winless, needs 4 from 5 to retain."),
-    card(7, "Oceania", "sydneycool", "7 · OCEANIA · SYDNEY — WEATHER", "OFFICIAL", "BOM · NSW RFS",
-         "HIGH DANGER", "Sydney cools Sat after 41C; fire ban lifted",
-         "Coastal mid-to-high 20s today; HIGH danger stays, no total ban Sat. West stays hot."),
-    card(8, "Middle East", "beirut", "8 · MIDDLE EAST · BEIRUT — UNREST", "CONFIRMED", "AL JAZEERA · ARMY",
-         "3 WOUNDED", "Grenade wounds 3 soldiers amid Hezbollah protests",
-         "Airport-road patrol hit Thu night, army confirmed Fri; 'Friday of Rage' followed."),
-    card(9, "Europe", "sarov", "9 · EUROPE · SAROV, RUSSIA — ACCIDENT", "OFFICIAL", "AP · CNN · TASS",
-         "5 DEAD", "Blast kills 5 at Russia's nuclear arms centre",
-         "Powder charge detonated Thu at conventional shop; radiation normal, officials say."),
-    card(10, "Middle East", "gazastorm", "10 · MIDDLE EAST · GAZA — HUMANITARIAN", "REPORTED", "REUTERS · CIVIL DEFENCE",
-         "22,500 TENTS", "Storm still floods Gaza: 22,500 tents hit",
-         "Low pressure since Wed; boy, 5, drowned; 5,000+ families hit, 67 sites flooded."),
-    card(11, "Middle East", "gulfchannel", "11 · MIDDLE EAST · WASHINGTON — DIPLOMACY", "CONFIRMED", "AXIOS · REUTERS",
-         "7 CONDITIONS", "Vance aligns Gulf channels; Tehran holds Hormuz",
-         "Qatar/UAE envoys met Thu; Rezaei Fri: strait stays shut till 7 conditions met."),
-    card(12, "South Asia", "cricketfinal", "12 · SOUTH ASIA · NAGPUR — SPORT", "CONFIRMED", "CRICBUZZ · BCCI",
-         "FINAL SUN", "Baroda v Andhra set Sunday's T20 final",
-         "Andhra chased 204 v Punjab Fri; Baroda beat Vidarbha. Final Sun 11:00 GMT."),
-    card(13, "South Asia", "delhi", "13 · SOUTH ASIA · NEW DELHI — POLITICS", "CONFIRMED", "JAGRAN · PRESS",
-         "177-65", "Parliament passes women's quota, delimitation",
-         "Rajya Sabha cleared 33% reservation bills 177-65; both Houses approve reforms."),
-    card(14, "North America", "huang", "14 · N. AMERICA · WASHINGTON — TECH", "CONFIRMED", "AP · REUTERS",
-         "TRUMP BACKS", "Trump defends Huang after smuggling admission",
-         "Nvidia chief told Senate Thu chips were smuggled; Trump stood by him Fri."),
-    card(15, "Africa", "hornappeal", "15 · AFRICA · HORN OF AFRICA — AID", "OFFICIAL", "UN · REUTERS",
-         "$2.8BN", "UN seeks $2.8bn against Horn hunger",
-         "Appeal targets famine risk across the Horn; El Nino drought deepens need."),
+    {"n": 4, "region": "HORMUZ \u00b7 MIDDLE EAST", "art": "f16", "badge": "PILOT SAVED",
+     "head": "F-16 down, pilot rescued",
+     "body": "Jet goes down over the Strait of Hormuz Fri; a drone boat pulls the pilot from the sea. Cause unclear.",
+     "src": "Reuters \u00b7 AP", "chip": "REPORTED"},
+    {"n": 5, "region": "UKRAINE \u00b7 EUROPE", "art": "ukraine", "badge": "ALL-DAY CUTS",
+     "head": "Ukraine enforces all-day power cuts",
+     "body": "Ukrenergo runs round-the-clock hourly outages in most regions today after grid strikes.",
+     "src": "Ukrenergo \u00b7 IAEA", "chip": "OFFICIAL"},
+    {"n": 6, "region": "DOHA \u00b7 QATAR", "art": "doha", "badge": "24TH FORUM",
+     "head": "Doha Forum opens on 'Global Trust'",
+     "body": "6,750 delegates from 126 countries open two days of talks under a US\u2013Iran shadow.",
+     "src": "QNA \u00b7 Gulf Times", "chip": "CONFIRMED"},
+    {"n": 7, "region": "MARKETS \u00b7 GLOBAL", "art": "bitcoin", "badge": "$43,931",
+     "head": "Bitcoin sinks below $48,000",
+     "body": "At $43,931 by 02:10 UTC \u2014 lowest since 2024 \u2014 as quantum fears hit crypto.",
+     "src": "Reuters \u00b7 Fool", "chip": "CONFIRMED"},
+    {"n": 8, "region": "REKO DIQ \u00b7 PAKISTAN", "art": "rekodiq", "badge": "RESCUE ON",
+     "head": "Hostages seized at Barrick mine",
+     "body": "Militants storm the Reko Diq camp; officials say 3\u20134 held, BLF claims 20+. Rescue under way.",
+     "src": "Reuters \u00b7 CNN", "chip": "CONFIRMED"},
+    {"n": 9, "region": "INDIA \u00b7 AVIATION", "art": "spicejet", "badge": "6-DAY HALT",
+     "head": "SpiceJet halts scheduled flights",
+     "body": "Cash-strapped carrier suspends schedules 5\u201310 Dec amid soaring jet-fuel costs; charters run.",
+     "src": "Reuters \u00b7 PTI", "chip": "CONFIRMED"},
+    {"n": 10, "region": "GUANARE \u00b7 VENEZUELA", "art": "coromoto", "badge": OUTCOME["venezuela"]["badge_pending"],
+     "head": "Gonzalez, Machado lead pilgrimage",
+     "body": OUTCOME["venezuela"]["line_pending"],
+     "src": "EFE \u00b7 Reuters", "chip": "TODAY"},
+    {"n": 11, "region": "SYDNEY \u00b7 OCEANIA", "art": "sydney", "badge": "HIGH DANGER",
+     "head": "Sydney cools Sat; fire danger stays",
+     "body": "Coastal mid-to-high 20s today; HIGH fire danger, no total fire ban Saturday. West stays hot.",
+     "src": "BoM \u00b7 NSW RFS", "chip": "OFFICIAL"},
+    {"n": 12, "region": "GENEVA \u00b7 SPORT", "art": "chess", "badge": "5.5\u20133.5",
+     "head": "Chess rests Sat: Sindarov leads",
+     "body": "Rest day today; Game 10 Sunday. Champion Gukesh winless, needs 4 from 5 to retain.",
+     "src": "TWIC \u00b7 FIDE", "chip": "CONFIRMED"},
+    {"n": 13, "region": "PAPUA \u00b7 OCEANIA", "art": "papua", "badge": "64 DEAD",
+     "head": "Papua toll 64; 1,900 troops due",
+     "body": "62 dead in Papua + 2 Kendari; 11,111 displaced. Reinforcements staged in by Saturday.",
+     "src": "Polri \u00b7 AP", "chip": "OFFICIAL"},
 ]
 
-ALSO = [
-    (16, "Bolton jailed 6 months, $2.25m fine (Fri)", "AP/NBC"),
-    (17, "US jobs -6,000 in Nov vs +90k seen (Fri)", "BLS"),
-    (18, "RBI hikes repo 50bp to 6.00% (Fri)", "RBI"),
-    (19, "Kim Jong Un home at dawn from China (Fri)", "Reuters"),
-    (20, "KOSPI -5.01% to 5,241.55 as AI falls (Fri)", "KRX"),
-    (21, "Woolworths hack: ~14M records accessed (Fri)", "AAP"),
-    (22, "Italy general strike halts trains (Fri)", "Reuters"),
-    (23, "Hong Kong: Abby Choi killers jailed for life (Fri)", "Court"),
-    (24, "King Charles, tech chiefs unveil AI-risk principles", "Press"),
-    (25, "US sets new Okinawa off-base rules after murder case", "USFJ"),
-    (26, "Pezeshkian: Iran ready for dialogue with US (Fri)", "Press"),
-    (27, "Macron urges firms not to cut youth hiring for AI", "AFP"),
-    (28, "ADB approves $350m Bangladesh education package", "ADB"),
-    (29, "Amarinder Singh returns to Congress, Punjab vow", "TOI"),
-    (30, "Rain, snowfall end Kashmir's long dry spell", "Press"),
-    (31, "Russell Brand appeals rape conviction, sentence", "Press"),
+BRIEFS_LEFT = [
+    (14, "KYIV \u2014 Fri ballistic strike kills 2, wounds 11+", "Reuters"),
+    (15, "SAROV \u2014 Thu blast kills 5 at nuclear arms centre", "AP"),
+    (16, "BEIRUT \u2014 Thu grenade wounds 3 soldiers", "Al Jazeera"),
+    (17, "GAZA \u2014 Storm floods 22,500 tents, 67 sites", "Reuters"),
+    (18, "INDIA \u2014 Rajya Sabha clears women's quota 177-65", "Jagran"),
+    (19, "CRICKET \u2014 SMAT final Sun: Baroda v Andhra", "Cricbuzz"),
+    (20, "UN \u2014 $2.8bn appeal against Horn hunger", "UN"),
+    (21, "WASHINGTON \u2014 Trump defends Huang Fri", "AP"),
+    (22, "HORMUZ \u2014 Rezaei Fri: strait shut till 7 conditions", "Axios"),
+    (23, "ZAPORIZHZHIA \u2014 28th blackout; 5 Dec truce proposed", "IAEA"),
+    (24, "TECH \u2014 Nvidia cites material weaknesses; -7.8%", "WSJ"),
+]
+BRIEFS_RIGHT = [
+    (25, "LONDON \u2014 King, tech chiefs set out AI principles", "BBC"),
+    (26, "US \u2014 Bolton jailed 6 months, $2.25m fine (Fri)", "AP"),
+    (27, "US JOBS \u2014 -6,000 Nov payrolls (Fri)", "BLS"),
+    (28, "INDIA \u2014 RBI hikes repo to 6.00% (Fri)", "RBI"),
+    (29, "KOREA \u2014 KOSPI +0.01% to 5,241 (Fri)", "KRX"),
+    (30, "AUSTRALIA \u2014 Woolworths hack: ~14M records (Fri)", "AAP"),
+    (31, "ITALY \u2014 General strike halts trains (Fri)", "Press"),
+    (32, "FRANCE \u2014 Macron urges firms to keep youth hiring", "AFP"),
+    (33, "BANGLADESH \u2014 ADB approves $350m for schools", "ADB"),
+    (34, "PUNJAB \u2014 Amarinder Singh returns to Congress", "TOI"),
+    (35, "CLIMATE \u2014 WMO: El Ni\u00f1o may run into 2027", "WMO"),
 ]
 
-NUMBERS = [
-    ("2+11", "Kyiv dead + wounded"),
-    ("1961", "last military execution"),
-    ("817", "days Gonzalez exiled"),
-    ("$44,610", "Bitcoin, early Sat UTC"),
-    ("64", "dead, Papua + Kendari"),
-    ("5.5–3.5", "Sindarov leads Gukesh"),
-]
-
-DATE_CHECK = (
-    "EARLIER, NOT 5 DEC — Kyiv Wed 24 / Thu 5 dead precede Fri night's 2 · Sarov blast Thu, toll Fri · "
-    "Beirut grenade Thu night · Gaza storm since Wed · Bolton, jobs, RBI, Kim, KOSPI all Friday results."
-)
-
-FOOTER = (
-    "All stories Sat 5 Dec 2026 unless date-noted Fri/Thu/Wed. OFFICIAL authority · CONFIRMED 2+ outlets · "
-    "REPORTED one outlet · CLAIM one side, unverified. Scenes drawn, not photos."
-)
-
+# Map pin positions as fractions of the map box (x, y), stories 1-13.
 PINS = {
-    1: (0.615, 0.19),
-    2: (0.235, 0.36),
-    3: (0.240, 0.56),
-    5: (0.865, 0.58),
-    6: (0.455, 0.20),
-    7: (0.880, 0.77),
-    8: (0.545, 0.43),
-    9: (0.640, 0.16),
-    10: (0.543, 0.47),
-    11: (0.650, 0.48),
-    12: (0.700, 0.59),
-    13: (0.690, 0.55),
-    14: (0.265, 0.31),
-    15: (0.565, 0.60),
+    1: (0.44, 0.48), 2: (0.62, 0.36), 3: (0.14, 0.28), 4: (0.65, 0.42),
+    5: (0.56, 0.20), 6: (0.60, 0.44), 7: (0.36, 0.62), 8: (0.71, 0.30),
+    9: (0.74, 0.40), 10: (0.22, 0.56), 11: (0.90, 0.76), 12: (0.50, 0.24),
+    13: (0.86, 0.58),
 }
+
+DATE_CHECK = ("DATE CHECK \u2014 NOT 5 DEC, SO TAGGED: Kyiv Fri night \u00b7 Sarov Thu \u00b7 Beirut Thu \u00b7 "
+              "Gaza storm since Wed \u00b7 Bolton, jobs, RBI all Friday results.")
+FOOTNOTE = ("All 35 stories occurred or were first reported on Saturday 5 December 2026 (any time zone) "
+            "unless tagged Fri/Thu. OFFICIAL = authority \u00b7 CONFIRMED = 2+ outlets \u00b7 REPORTED = one outlet \u00b7 "
+            "TODAY = scheduled 5 Dec. Scenes drawn, not photos.")
